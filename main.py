@@ -112,9 +112,10 @@ app.add_middleware(
 )
 
 # === Load Models ===
-yolo_model = YOLO("C:/Users/USER/Desktop/mango/backend/backend/runs/detect/mango_vs_nonmango/weights/best.pt")
-cnn_model = load_model("C:/Users/USER/Desktop/mango/backend/best_mango_disease_model.keras")
-label_map = joblib.load("C:/Users/USER/Desktop/mango/backend/label_encoder.pkl")
+yolo_model = YOLO("backend/runs/detect/mango_vs_nonmango/weights/best.pt")
+cnn_model = load_model("best_mango_disease_model.keras")
+label_map = joblib.load("label_encoder.pkl")
+
 
 IMAGE_SIZE = 320
 
