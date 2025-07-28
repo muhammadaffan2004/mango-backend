@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pillow
+numpy
+scikit-learn
+pydantic
+python-multipart
+aiofiles
+matplotlib
+opencv-python
+ultralytics
+tensorflow
