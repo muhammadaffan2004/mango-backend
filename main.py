@@ -16,6 +16,7 @@ import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+
 # === App Setup ===
 app = FastAPI()
 
@@ -30,9 +31,9 @@ app.add_middleware(
 
 # === Load Models ===
 try:
-    yolo_model = YOLO("models/best.pt")
-    cnn_model = load_model("models/best_mango_disease_model.keras")
-    label_map = joblib.load("models/label_encoder.pkl")
+    yolo_model = YOLO("C:/Users/3BROS COMPUTERS/Documents/mango/mango/backend/backend/runs/detect/mango_vs_nonmango/weights/best.pt")
+    cnn_model = load_model("C:/Users/3BROS COMPUTERS/Documents/mango/mango/backend/best_mango_disease_model.keras")
+    label_map = joblib.load("C:/Users/3BROS COMPUTERS/Documents/mango/mango/backend/label_encoder.pkl")
 except Exception as e:
     logger.error(f"Failed to load models: {str(e)}")
     raise Exception(f"Model loading failed: {str(e)}")
@@ -143,18 +144,22 @@ async def analyze_images(files: List[UploadFile] = File(...)):
                     status = "not_mango"
                     prediction_text = "🚫 Either not a mango or not properly captured"
                     disease = "N/A"
+                   
                 elif 0 in classes and 1 in classes:
                     status = "mixed"
-                    prediction_text = "🚫 Either not a mango or not properly captured"
+                    prediction_text = "🚫 Either not a mango or not properly capture"
                     disease = "N/A"
+                  
                 else:
                     status = "unknown"
                     prediction_text = "🚫 Either not a mango or not properly captured"
                     disease = "N/A"
+                  
             else:
                 status = "no_object"
                 prediction_text = "🚫 Either not a mango or not properly captured"
                 disease = "N/A"
+               
 
             individual_results.append({
                 "image_number": f"Image {i + 1}",
@@ -171,7 +176,8 @@ async def analyze_images(files: List[UploadFile] = File(...)):
                 res["image_number"] for res in individual_results if res["status"] != "mango"
             ]
             error_message = (
-                f"Invalid images: {', '.join(invalid_images)} are either not mangoes or not properly captured."
+               
+                f" Invalid images: {', '.join(invalid_images)} are either not mangoes or not properly captured."
             )
             logger.info(error_message)
             return {
