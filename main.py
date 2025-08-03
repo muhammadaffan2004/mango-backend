@@ -19,6 +19,13 @@ logger = logging.getLogger(__name__)
 
 # === App Setup ===
 app = FastAPI()
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def read_root():
+    return {"message": "Mango Backend is running!"}
 
 # === Allow frontend to access backend ===
 app.add_middleware(
